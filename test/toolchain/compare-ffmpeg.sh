@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Checks that the bundled minimal ffmpeg (toolchain/bin/ffmpeg, from
 # cli/build-toolchain.sh) tag-strips every container the app imports to the
-# same bytes as a default-configured ffmpeg 7.1.1 built from the same
+# same bytes as a default-configured ffmpeg 9.1 built from the same
 # tarball, on both slices (x86_64 under Rosetta). The stripped bytes are what record-node hashes into the content
 # CID, so a difference would split one recording into two tracks across
 # nodes. Builds the reference once into /private/tmp; makes the samples with
@@ -13,7 +13,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 MINIMAL="$ROOT/toolchain/bin/ffmpeg"
-REFERENCE_DIR=/private/tmp/record-app-ffmpeg-reference
+REFERENCE_DIR=/private/tmp/record-app-ffmpeg-reference-9.1
 REFERENCE="$REFERENCE_DIR/ffmpeg"
 SAMPLES="$(mktemp -d)"
 trap 'rm -rf "$SAMPLES"' EXIT
@@ -26,7 +26,7 @@ if [ -L "$REFERENCE_DIR" ] || { [ -e "$REFERENCE_DIR" ] && { [ ! -d "$REFERENCE_
 fi
 if [ ! -x "$REFERENCE" ]; then
   [ -d "$REFERENCE_DIR" ] || mkdir -m 700 "$REFERENCE_DIR"
-  tar -xJf "$ROOT/toolchain/cache/ffmpeg-7.1.1.tar.xz" -C "$REFERENCE_DIR" --strip-components 1
+  tar -xJf "$ROOT/toolchain/cache/ffmpeg-9.1.tar.xz" -C "$REFERENCE_DIR" --strip-components 1
   (cd "$REFERENCE_DIR" && ./configure --disable-autodetect --disable-network --disable-doc > /dev/null && make -j"$(sysctl -n hw.ncpu)" ffmpeg > /dev/null 2>&1)
 fi
 

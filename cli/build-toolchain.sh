@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Builds the bundled node's ingest toolchain into toolchain/ (spec §6.1.5,
-# §6.2.4 pins): ffmpeg 7.1.1 from FFmpeg's release tarball, configured LGPL
+# §6.2.4 pins): ffmpeg 9.1 from FFmpeg's release tarball, configured LGPL
 # with only what the tag strip needs, built for arm64 and x86_64 and merged
-# with lipo; and chromaprint's universal fpcalc 1.5.1 release binary. It also
+# with lipo; and chromaprint's universal fpcalc 1.6.2 release binary. It also
 # takes Tor for the masked network privacy (spec §8.2.6): the Tor Project's
 # signed expert bundles for arm64 and x86_64, merged with lipo with their
 # libevent and ad-hoc signed, since Apple Silicon kills an unsigned binary.
@@ -32,18 +32,18 @@ WORK="$OUT/work"
 # user or a symlink got there first.
 BUILD_ROOT=/private/tmp/record-app-ffmpeg-build
 
-FFMPEG_VERSION=7.1.1
+FFMPEG_VERSION=9.1
 FFMPEG_URL="https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VERSION.tar.xz"
-FFMPEG_SHA256=733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1
+FFMPEG_SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 # FFmpeg's release signing key; the tarball's signature must verify against
 # exactly this key, in a throwaway keyring, as well as match the SHA-256.
 FFMPEG_KEY_URL=https://ffmpeg.org/ffmpeg-devel.asc
 FFMPEG_KEY_FINGERPRINT=FCF986EA15E6E293A5644F10B4322F04D67658D8
-FPCALC_VERSION=1.5.1
+FPCALC_VERSION=1.6.2
 FPCALC_URL="https://github.com/acoustid/chromaprint/releases/download/v$FPCALC_VERSION/chromaprint-fpcalc-$FPCALC_VERSION-macos-universal.tar.gz"
-FPCALC_SHA256=d4d8faff4b5f7c558d9be053da47804f9501eaa6c2f87906a9f040f38d61c860
+FPCALC_SHA256=53d9368f96017fb288d74f6ed4d928f7bbbfb2ff81e69b4ef67b6ceeb217d9b2
 CHROMAPRINT_SOURCE_URL="https://github.com/acoustid/chromaprint/releases/download/v$FPCALC_VERSION/chromaprint-$FPCALC_VERSION.tar.gz"
-CHROMAPRINT_SOURCE_SHA256=a1aad8fa3b8b18b78d3755b3767faff9abb67242e01b478ec9a64e190f335e1c
+CHROMAPRINT_SOURCE_SHA256=d54ada62c16b2db396d3251ec54fc7a58909c163131a1cfcf7fa6407dbc14360
 # The Tor Project's archive keeps every release, unlike dist.torproject.org.
 TOR_BUNDLE_VERSION=15.0.24
 TOR_VERSION=0.4.9.13
@@ -72,7 +72,7 @@ CONFIGURE_FLAGS=(
   --disable-gpl --disable-nonfree --disable-version3
   --disable-autodetect --disable-network --disable-doc --disable-debug
   --disable-shared --enable-static --disable-everything
-  --disable-avdevice --disable-swscale --disable-postproc
+  --disable-avdevice --disable-swscale
   --disable-ffplay --disable-ffprobe
   --enable-protocol=file,pipe
   --enable-demuxer="$DEMUXERS" --enable-muxer="$MUXERS" --enable-parser="$PARSERS"
