@@ -40,7 +40,7 @@
     "package:mac:test": "bun run package:prepare && RECORD_TEST_BUILD=1 electron-vite build && electron-builder --mac --publish never -c.directories.output=release-test"
   },
   "dependencies": {
-    "record-node": "git+https://github.com/mistakia/record-node.git#908a4fbc14ebb16c5e30bb9896b058318c62f59f"
+    "record-node": "git+https://github.com/mistakia/record-node.git#dd667fd5361f86b50565c32cc6479e80f1b1b221"
   },
   "devDependencies": {
     "@electron/fuses": "2.1.3",
